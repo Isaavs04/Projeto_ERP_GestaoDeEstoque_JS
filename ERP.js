@@ -9,16 +9,19 @@ $(document).ready(function () {
       $('#DivQtd').show();
       $('#labelQtd').text("Quantidade de gramas para valor base");
       $('#preco').text("Preço por grama");
+      $('#labelQtdEstoque').text("Quantidade em estoque(em gramas)")
     }
     else if (radio === "kilos") {
       $('#DivQtd').show();
       $('#labelQtd').text("Quantidade de Kilos para valor base");
       $('#preco').text("Preço por Kilo");
+      $('#labelQtdEstoque').text("Quantidade em estoque(em kilos)")
     }
     else {
       $('#DivQtd').hide();
       $('#labelQtd').text("");
       $('#preco').text("Preço da Unidade");
+      $('#labelQtdEstoque').text("Quantidade em estoque(em unidades)")
     }
   });
 
@@ -28,6 +31,7 @@ $(document).ready(function () {
     let nmProduto = $('#nmProduto').val();
     let nrEstoque = $('#nrEstoque').val();
     let preco = $('#precoProduto').val();
+    let qtdBs = $('#qtdBase').val();
     let radio = $('input[name="engine"]:checked').val()
 
     // Criando minha div
@@ -47,6 +51,8 @@ $(document).ready(function () {
     let vlEstoque = document.createElement('p');
     vlEstoque.textContent = "Valor do estoque: R$ " + (parseFloat(nrEstoque) * parseFloat(preco)).toFixed(2);
     vlEstoque.classList.add('elementsCard');
+    let qtdBase = document.createElement('p');
+    qtdBase.classList.add('elementsCard');
     let IDPROD = document.createElement('p');
     let idComZeros = String(id).padStart(3, '0');
     IDPROD.textContent = 'IDPROD' + idComZeros;
@@ -61,9 +67,24 @@ $(document).ready(function () {
         `;
 
     id++;
+
     // Colocando os novos objetos na div
     divProd.appendChild(nmProd);
     divProd.appendChild(qtdProd);
+    if (radio === "gramas") {
+      pcProd.textContent = "Preço por " + $('#qtdBase').val() + " g: R$ " + parseFloat(preco).toFixed(2);
+      qtdBase.textContent = "Quantidade base: " + qtdBs + " g";
+      pcProd.textContent = "Preço por " + qtdBs + "g: R$ " + parseFloat(preco).toFixed(2);
+      vlEstoque.textContent = "Valor do estoque: R$ " + (parseFloat(nrEstoque) * (parseFloat(preco)).toFixed(2)/parseFloat(qtdBs));
+      divProd.appendChild(qtdBase)
+    }
+    else if (radio === "kilos") {
+      pcProd.textContent = "Preço por " + $('#qtdBase').val() + " kg: R$ " + parseFloat(preco).toFixed(2);
+      qtdBase.textContent = "Quantidade base: " + qtdBs + " kg";
+      pcProd.textContent = "Preço por " + qtdBs + "kg: R$ " + parseFloat(preco).toFixed(2);
+      vlEstoque.textContent = "Valor do estoque: R$ " + (parseFloat(nrEstoque) * parseFloat(preco)).toFixed(2);
+      divProd.appendChild(qtdBase)
+    }
     divProd.appendChild(pcProd);
     divProd.appendChild(vlEstoque);
     divProd.appendChild(IDPROD);
